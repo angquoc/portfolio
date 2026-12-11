@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân tích game 2048 | Nguyễn Thị Ánh Ngọc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Nguyễn Thị Ánh Ngọc</a>
+    <nav>
+      <a href="index.html#du-an">Dự án</a>
+      <a href="https://github.com/angquoc">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="index.html">← Về trang chính</a>
+  <div class="page-head">
+    <h1>Phân tích game 2048</h1>
+    <div class="tags"><span class="tag">Bài tự làm</span><span class="tag">Báo cáo 8 trang</span><span class="tag">09/2025</span></div>
+    <p>Tôi tự làm bài này để thử sức với một việc freelance phân tích game. <a href="files/bao_cao_2048.pdf">Tải báo cáo (PDF)</a></p>
+  </div>
+
+  <div class="side">
+    <div>
+      <h3 style="margin-top:6px">Độ khó theo ba giai đoạn</h3>
+      <ul>
+        <li><b>Đầu game:</b> Bàn trống, dễ thao tác.</li>
+        <li><b>Giữa game:</b> Bàn chật dần, phải "gom góc", giữ ô lớn ở một góc.</li>
+        <li><b>Cuối game:</b> Gần như không còn chỗ, một nước sai là thua.</li>
+      </ul>
+      <h3>Điểm kẹt thường gặp</h3>
+      <p>Ô nhỏ (2, 4) chen giữa hàng ô lớn (128, 256) làm mất chỗ ghép.</p>
+      <p>Nguyên nhân:</p>
+      <ul>
+        <li>Người chơi mới chưa nắm chiến thuật gom ô về một góc.</li>
+        <li>Người chơi chỉ lo tạo ô lớn mà không gom ô nhỏ.</li>
+        <li>Bàn 4x4 nhỏ, nhiều giá trị xen kẽ nên dễ đầy.</li>
+      </ul>
+      <h3>Đề xuất</h3>
+      <ul>
+        <li><b>Chế độ chơi theo kích thước bàn:</b> 5x5 hoặc 6x6 cho người mới, thêm ô "xấu" cho chế độ khó.</li>
+        <li>Vật phẩm hỗ trợ (Undo, Clear, Double), tặng theo mốc điểm.</li>
+        <li>Bảng xếp hạng.</li>
+      </ul>
+    </div>
+    <figure><img src="img/2048_diem_ket.png" alt="Bàn 2048 với ô nhỏ kẹt giữa ô lớn"><figcaption>Ảnh trong báo cáo: Ô số 4 kẹt giữa các ô lớn, không ghép được.</figcaption></figure>
+  </div>
+
+  <p class="note">Đây là bài đầu tiên tôi thử sức phân tích game. Lúc đó chưa có nhiều kinh nghiệm, nên tôi vừa làm vừa tự tìm tòi, học cách phân tích.</p>
+  <div class="ai"><b>Phần tôi và AI làm:</b> Phần lớn bài do tôi tự làm: Chơi, chụp ảnh, phân tích độ khó, điểm kẹt và viết báo cáo. Tôi dùng AI (Gemini) ở ba chỗ: Gợi ý phần cơ chế hỗ trợ, gợi ý câu chữ cho phần giới thiệu, và dựng sườn bài ban đầu.</div>
+
+  <div class="next"><a href="khach-san.html">← Khách sạn không có tầng 13</a><a href="tool.html">Tool tự làm →</a></div>
+</main>
+
+<footer><div class="wrap">Nguyễn Thị Ánh Ngọc. GitHub: <a href="https://github.com/angquoc">github.com/angquoc</a></div></footer>
+</body>
+</html>

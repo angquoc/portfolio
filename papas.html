@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân tích Papa's Scooperia To Go! | Nguyễn Thị Ánh Ngọc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Nguyễn Thị Ánh Ngọc</a>
+    <nav>
+      <a href="index.html#du-an">Dự án</a>
+      <a href="https://github.com/angquoc">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="index.html">← Về trang chính</a>
+  <div class="page-head">
+    <h1>Phân tích game: Papa's Scooperia To Go!</h1>
+    <div class="tags"><span class="tag">Game nấu ăn, điện thoại</span><span class="tag">Flipline Studios</span><span class="tag">4 ngày chơi, 28 khách</span><span class="tag">12/2026</span></div>
+    <p>Tôi chơi 4 ngày trong game (ngày 29 đến 32) trên bản lưu cũ, từ rank 16 lên rank 18. Mỗi khách tôi ghi điểm 4 trạm và tip vào <a href="files/P01_bang_balance.xlsx">bảng tính Excel</a> (điểm và tip từng khách, tổng từng ngày, mốc lên rank, thu chi; có công thức để kiểm tra).</p>
+  </div>
+
+  <div class="question">
+    <div class="q-label">Câu hỏi của bài</div>
+    <div class="q-text">Vòng lặp chỉ có "khách gọi món, làm món, đưa món". Vì sao chơi lâu vẫn không nhàm?</div>
+    <div class="q-note">Trả lời ở phần <a href="#gia-thuyet">Kiểm 5 giả thuyết</a>.</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">−2%</div><div class="lbl">tip cho mỗi điểm thiếu so với 100. Khớp cả 19 đơn đủ điều kiện.</div></div>
+    <div class="stat"><div class="num">10/28</div><div class="lbl">khách đạt đủ 100% ở trạm Building, trạm khó nhất. Hồi mới chơi tôi chưa đạt lần nào.</div></div>
+    <div class="stat"><div class="num">$1,247</div><div class="lbl">để dư, không mua gì trong 4 ngày. Shop không còn giữ chân ở giữa game.</div></div>
+    <div class="stat"><div class="num">−30%</div><div class="lbl">tip vì lỡ tay rơi một topping thừa. Đề xuất cải tiến nhắm vào lỗi này.</div></div>
+  </div>
+
+  <div class="toc">
+    Nội dung
+    <ol>
+      <li><a href="#loop">Core loop và meta loop</a></li>
+      <li><a href="#tip">Tip được tính thế nào</a></li>
+      <li><a href="#tien">Tiền và độ khó</a></li>
+      <li><a href="#gia-thuyet">Kiểm 5 giả thuyết</a></li>
+      <li><a href="#de-xuat">Đề xuất "Chạm để mở hộp topping"</a></li>
+    </ol>
+  </div>
+
+  <h2 id="loop">Core loop và meta loop</h2>
+  <h3>Core loop: Một khách</h3>
+  <div class="loop-scroll"><div class="loop" style="--n:6">
+    <div class="loop-steps">
+      <div class="step"><span class="no">1</span><img src="img/01_nhan_order.jpg" alt="Khách gọi món ở quầy"><div class="cap"><b>Nhận order</b>Khách gọi tại quán hoặc qua điện thoại.</div></div>
+      <div class="step"><span class="no">2</span><img src="img/02_tram_bot_banh.jpg" alt="Trạm bột"><div class="cap"><b>Trộn bột</b>Trạm Dough.</div></div>
+      <div class="step"><span class="no">3</span><img src="img/03_tram_nuong.jpg" alt="Trạm nướng"><div class="cap"><b>Nướng</b>Trạm Baking. Tự canh lúc lấy bánh ra.</div></div>
+      <div class="step"><span class="no">4</span><img src="img/04_tram_muc_kem.jpg" alt="Trạm múc kem"><div class="cap"><b>Múc kem</b>Trạm Building.</div></div>
+      <div class="step"><span class="no">5</span><img src="img/05_tram_topping.jpg" alt="Trạm topping"><div class="cap"><b>Rắc topping</b>Trạm Building.</div></div>
+      <div class="step"><span class="no">6</span><img src="img/06_cham_diem.jpg" alt="Chấm điểm"><div class="cap"><b>Đưa món</b>Chấm 4 trạm, nhận điểm và tip.</div></div>
+    </div>
+    <div class="loop-back"><span>Khách tiếp theo</span></div>
+  </div></div>
+  <ul>
+    <li>Mỗi ngày 7 khách (5 tại quán, 2 giao hàng). Bốn trạm chấm riêng: Waiting (khách chờ lâu hay không), Dough, Baking, Building.</li>
+    <li><b>Các đơn chạy song song:</b> Bánh đơn này đang nướng thì làm đơn khác. Người chơi phải tự xếp việc nào làm trước: Ra quầy nhận order kịp để khách không chờ lâu (mất điểm Waiting), quay lại lò lấy bánh đúng lúc, không để đơn dồn ứ ở một trạm. Phải canh thời gian và tính trước nhiều bước như vậy, nên theo tôi đây là lý do chính khiến vòng lặp không nhàm.</li>
+  </ul>
+  <div class="two">
+    <figure><img src="img/10a1_cuon_dan_xen_don_dang_nuong.jpg" alt="Bánh đơn số 6 vào lò"><figcaption>Bánh của đơn số 6 vừa vào lò.</figcaption></figure>
+    <figure><img src="img/10a2_cuon_dan_xen_don_dang_trang_tri.jpg" alt="Trang trí đơn số 4"><figcaption>4 giây sau: Đã chuyển sang trang trí đơn số 4.</figcaption></figure>
+  </div>
+  <ul>
+    <li>Ở trạm nướng, ban đầu không có đồng hồ báo bánh chín. Người chơi phải tự chuyển qua lại giữa các trạm để canh. Sau này tôi mua vật phẩm hỗ trợ nên mới có báo giờ.</li>
+    <li>Building là trạm khó nhất với tôi. Trạm topping không có khuôn hay quy chuẩn nào: Tôi chỉ kéo đĩa qua lại cho topping trải đều, không có mốc kéo tới đâu, dừng lúc nào.</li>
+  </ul>
+
+  <h3>Meta loop: Một ngày</h3>
+  <div class="loop-scroll"><div class="loop" style="--n:5">
+    <div class="loop-steps">
+      <div class="step"><span class="no">1</span><img src="img/07_tong_ket_ngay29.jpg" alt="Tổng kết ngày"><div class="cap"><b>Tổng kết ngày</b>Cộng điểm, tip. Đủ điểm thì lên rank.</div></div>
+      <div class="step"><span class="no">2</span><img src="img/minigame_fashion_flambe.jpg" alt="Minigame"><div class="cap"><b>Minigame</b>Dùng vé, thắng đồ hoặc tiền ngẫu nhiên.</div></div>
+      <div class="step"><span class="no">3</span><img src="img/08_shop.jpg" alt="Shop"><div class="cap"><b>Shop</b>Tiêu tip: Nâng cấp, nội thất, trang phục.</div></div>
+      <div class="step"><span class="no">4</span><img src="img/09h_khach_moi_perri.jpg" alt="Khách mới"><div class="cap"><b>Khách mới</b>Mỗi ngày 1 khách.</div></div>
+      <div class="step"><span class="no">5</span><img src="img/09i_topping_moi_cinco_swirls.jpg" alt="Topping mới"><div class="cap"><b>Topping mới</b>Mỗi ngày 1 topping.</div></div>
+    </div>
+    <div class="loop-back"><span>Ngày tiếp theo</span></div>
+  </div></div>
+  <ul>
+    <li>Khách mới luôn là khách đầu tiên trong ngày, nên người chơi gặp nội dung mới khi chưa mệt.</li>
+    <li>Mỗi rank cần đúng 1.800 điểm. Trung bình 963,5 điểm mỗi ngày, nên khoảng 1,9 ngày lên một rank. Lên rank thì lương tuần tăng $5.</li>
+  </ul>
+
+  <h3>Các loại khách và món</h3>
+  <ul>
+    <li><b>Khách tại quán và khách giao hàng:</b> Khách tại quán gọi món ở quầy, khách giao hàng gọi qua điện thoại. Mỗi ngày 5 khách tại quán, 2 khách giao hàng.</li>
+    <li><b>Khách mới:</b> Mỗi ngày mở thêm 1 khách.</li>
+    <li><b>Star Customer:</b> Khách có huy hiệu (đồng hoặc bạc). Một đơn được gần 300 điểm thay vì 100, tip cũng cao hơn nhiều.</li>
+    <li><b>Today's Special:</b> Món đặc biệt của ngày, do người chơi tự chọn. Phiếu order chỉ có hình món, phải mở sổ công thức để xem nguyên liệu. Mỗi món có phần thưởng riêng: Banana Butter nhân đôi tip, Fruit n' Fudge ghi "160% Points". Món mới do khách tặng, ví dụ Austin tặng Fruit n' Fudge ở ngày 31.</li>
+  </ul>
+
+  <h2 id="tip">Tip được tính thế nào</h2>
+  <p>Tôi so điểm và tip của mọi đơn từ 100 điểm trở xuống, không phải Star Customer. Có 19 đơn, và cả 19 đơn khớp với một công thức:</p>
+  <div class="key"><b>Tip = Tip của đơn 100 điểm × (100% − 2% × số điểm thiếu)</b>. Đơn món Special thì nhân 2.<br>Tip của đơn 100 điểm là $6.75 ở ngày 29 và $8.75 từ ngày 30.</div>
+
+  <div class="chart">
+    <div class="t">Phần tip nhận được theo điểm của đơn (19 đơn)</div>
+    <svg viewBox="0 0 600 248" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:Segoe UI,Arial,sans-serif">
+<line x1="52" y1="180.0" x2="560" y2="180.0" stroke="#e6e8eb" stroke-width="1"/>
+<text x="46" y="184.0" font-size="11" fill="#57606a" text-anchor="end">70%</text>
+<line x1="52" y1="130.0" x2="560" y2="130.0" stroke="#e6e8eb" stroke-width="1"/>
+<text x="46" y="134.0" font-size="11" fill="#57606a" text-anchor="end">80%</text>
+<line x1="52" y1="80.0" x2="560" y2="80.0" stroke="#e6e8eb" stroke-width="1"/>
+<text x="46" y="84.0" font-size="11" fill="#57606a" text-anchor="end">90%</text>
+<line x1="52" y1="30.0" x2="560" y2="30.0" stroke="#e6e8eb" stroke-width="1"/>
+<text x="46" y="34.0" font-size="11" fill="#57606a" text-anchor="end">100%</text>
+<line x1="52" y1="205" x2="560" y2="205" stroke="#8c959f" stroke-width="1"/>
+<text x="83.8" y="221" font-size="11" fill="#57606a" text-anchor="middle">85</text>
+<text x="242.5" y="221" font-size="11" fill="#57606a" text-anchor="middle">90</text>
+<text x="401.2" y="221" font-size="11" fill="#57606a" text-anchor="middle">95</text>
+<text x="560.0" y="221" font-size="11" fill="#57606a" text-anchor="middle">100</text>
+<text x="306.0" y="241" font-size="11" fill="#57606a" text-anchor="middle">Điểm của đơn</text>
+<text x="12" y="117.5" font-size="11" fill="#57606a" text-anchor="middle" transform="rotate(-90 12 117.5)">Phần tip nhận được</text>
+<line x1="52.0" y1="190.0" x2="560.0" y2="30.0" stroke="#57606a" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="274.2" y="156.0" font-size="11" fill="#1f2328">Đường công thức: 100% − 2% × số điểm thiếu</text>
+<circle cx="83.8" cy="180.0" r="5.5" fill="#c0392b" stroke="#fff" stroke-width="2"><title>Austin, 85 điểm: 70%</title></circle>
+<circle cx="83.8" cy="180.0" r="14" fill="transparent"><title>Austin, 85 điểm: 70%</title></circle>
+<text x="93.8" y="196.0" font-size="11" fill="#1f2328">Austin, 85 điểm: 70%</text>
+<circle cx="210.8" cy="140.0" r="5.5" fill="#c0392b" stroke="#fff" stroke-width="2"><title>Peggy, 89 điểm: 78%</title></circle>
+<circle cx="210.8" cy="140.0" r="14" fill="transparent"><title>Peggy, 89 điểm: 78%</title></circle>
+<text x="199.8" y="136.0" font-size="11" fill="#1f2328" text-anchor="end">Peggy, 89 điểm: 78%</text>
+<circle cx="464.8" cy="60.0" r="5.5" fill="#c0392b" stroke="#fff" stroke-width="2"><title>Jojo, 97 điểm: 94%</title></circle>
+<circle cx="464.8" cy="60.0" r="14" fill="transparent"><title>Jojo, 97 điểm: 94%</title></circle>
+<text x="453.8" y="56.0" font-size="11" fill="#1f2328" text-anchor="end">Jojo, 97 điểm: 94%</text>
+<circle cx="528.2" cy="40.0" r="5.5" fill="#c0392b" stroke="#fff" stroke-width="2"><title>8 đơn 99 điểm: 98%</title></circle>
+<circle cx="528.2" cy="40.0" r="14" fill="transparent"><title>8 đơn 99 điểm: 98%</title></circle>
+<line x1="531.2" y1="45.0" x2="542.2" y2="58.0" stroke="#8c959f" stroke-width="1"/>
+<text x="595" y="70.0" font-size="11" fill="#1f2328" text-anchor="end">8 đơn 99 điểm: 98%</text>
+<circle cx="560.0" cy="30.0" r="5.5" fill="#c0392b" stroke="#fff" stroke-width="2"><title>8 đơn 100 điểm: 100%</title></circle>
+<circle cx="560.0" cy="30.0" r="14" fill="transparent"><title>8 đơn 100 điểm: 100%</title></circle>
+<text x="549.0" y="26.0" font-size="11" fill="#1f2328" text-anchor="end">8 đơn 100 điểm: 100%</text>
+</svg>
+    <div class="note">Phần tip nhận được = Tip thật ÷ tip đơn 100 điểm cùng ngày. Hai đơn Special đã chia thêm 2. Chấm ở 99 và 100 điểm là 8 đơn trùng nhau.</div>
+  </div>
+
+  <div class="table-wrap"><table>
+    <tr><th>Ví dụ</th><th>Điểm</th><th>Phép tính</th><th>Tip thật</th></tr>
+    <tr><td>Austin, ngày 31</td><td>85 (thiếu 15)</td><td>$8.75 × (100% − 2% × 15) = $8.75 × 70% = $6.125, làm tròn $6.13</td><td>$6.13</td></tr>
+    <tr><td>Hugo, món Special</td><td>99 (thiếu 1)</td><td>$8.75 × (100% − 2% × 1) × 2 = $8.75 × 98% × 2 = $17.15</td><td>$17.15</td></tr>
+  </table></div>
+  <p><b>Ý nghĩa:</b> Tip giảm nhanh gấp đôi điểm. Sai một chút gần như không sao (99 điểm vẫn được 98% tip), nhưng sai rõ thì mất nhiều. Phản hồi này khiến tôi để ý điểm Building ở từng đơn. Phép tính cho cả 19 đơn có trong <a href="files/P01_bang_balance.xlsx">bảng tính Excel</a>.</p>
+
+  <div class="side">
+    <div>
+      <h3 style="margin-top:6px">Các hệ số cộng thêm</h3>
+      <ul>
+        <li><b>Star Customer:</b> Điểm khoảng 3 lần, tip khoảng 2,8 đến 2,9 lần. Ba khách huy hiệu đồng 291 điểm đều nhận đúng $24.69.</li>
+        <li><b>Today's Special:</b> Tip nhân đôi.</li>
+        <li>Khi hai hệ số cộng dồn, tip tăng vọt. Ngày 31, Steven (Star Customer bạc, gọi món Special) cho $57.33, gần nửa tip cả ngày.</li>
+      </ul>
+    </div>
+    <figure><img src="img/chu_thich_2_diem_tren_100.jpg" alt="Một đơn Star Customer 297 điểm">
+      <ul class="caption-list">
+        <li>(1) 297 điểm dù 4 trạm chỉ 100%, 100%, 99%, 99%.</li>
+        <li>(2) Huy hiệu Star Customer.</li>
+        <li>(3) Độ chính xác 4 trạm.</li>
+        <li>(4) Tip $19.86.</li>
+      </ul>
+    </figure>
+  </div>
+  <h3>Hai điểm chưa giải thích được</h3>
+  <ul>
+    <li>Tip đơn 100 điểm đổi từ $6.75 lên $8.75 sau ngày 29. Trang trí khớp ngày lễ (giấy dán tường Cinco de Mayo, game báo "THIS MATCHES THE HOLIDAY - DOUBLE POINTS!") có từ trước ngày 29, và giữa ngày 29 với 30 tôi không đổi trang trí hay trang phục. Vậy không phải do vật phẩm. Thứ duy nhất trùng thời điểm là lên rank 17 cuối ngày 29, nhưng lên rank 18 cuối ngày 31 thì tip không đổi.</li>
+    <li>Bốn đơn không phải Star Customer được 128 đến 132 điểm, khoảng 1,32 lần điểm thường. Có thể liên quan tới trang trí khớp ngày lễ, nhưng chưa kiểm chứng được, vì các đơn khác cùng ngày vẫn chỉ 100 điểm.</li>
+  </ul>
+
+  <h2 id="tien">Tiền và độ khó</h2>
+  <h3>Tiền: Kiếm nhiều hơn chỗ tiêu</h3>
+  <ul>
+    <li><b>Thu:</b> Tip trung bình $90.42 mỗi ngày, lương tuần $185 ở rank 18. Một tuần khoảng 7 × $90.42 + $185 ≈ $818.</li>
+    <li><b>Chi:</b> Nội thất $45 đến $450, trang phục $25 đến $40, Special Sign $250. Món đắt nhất chỉ bằng khoảng 5 ngày tip.</li>
+    <li>Đồ trang trí trong shop ghi tác dụng là cộng điểm (ví dụ "Bonus: Waiting, 20 Points"), không ghi cộng tiền. Sảnh của tôi đã khớp ngày lễ từ trước, mà điểm thì tôi không thiếu, nên tôi không mua thêm.</li>
+    <li>Thứ tôi mua là công cụ hỗ trợ cho trạm nướng và Waiting, ví dụ chuông báo khách đến, chuông báo bánh chín. Tôi đã mua đủ từ trước rank 16, nên từ đó tiền chỉ dồn lại. Người thích trang trí có thể vẫn mua đồ, nhưng so với tiền kiếm được thì tiền vẫn dư.</li>
+    <li>Thứ tôi còn muốn là vé minigame. Phần thưởng là đồ ngẫu nhiên, và bản thân minigame cũng hấp dẫn: Càng về sau càng khó, nên có cảm giác chinh phục.</li>
+  </ul>
+  <figure class="solo" style="max-width:560px"><img src="img/07c_tong_ket_ngay31.jpg" alt="Màn tổng kết ngày 31"><figcaption>Màn tổng kết ngày 31: Ngày nhiều tip nhất trong 4 ngày ($123.62), lên rank 18.</figcaption></figure>
+
+  <h3>Độ khó: Tăng ở thao tác, không tăng ở áp lực</h3>
+  <div class="table-wrap"><table class="row-head">
+    <tr><th></th><th>Ngày 29</th><th>Ngày 30</th><th>Ngày 31</th><th>Ngày 32</th></tr>
+    <tr><td>Điểm</td><td>958</td><td>916</td><td>1.103</td><td>877</td></tr>
+    <tr><td>Tip</td><td>$69.25</td><td>$85.47</td><td>$123.62</td><td>$83.33</td></tr>
+    <tr><td>Waiting</td><td>100%</td><td>100%</td><td>100%</td><td>93%</td></tr>
+    <tr><td>Dough</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+    <tr><td>Baking</td><td>99%</td><td>99%</td><td>99%</td><td>100%</td></tr>
+    <tr><td>Building</td><td>99%</td><td>97%</td><td>96%</td><td>99%</td></tr>
+    <tr><td>Khách mới</td><td>Perri</td><td>Rhonda</td><td>Connor</td><td>Skip</td></tr>
+    <tr><td>Topping, món mới</td><td>Cinco Swirls</td><td>Churro</td><td>Blackberry Bark, món Fruit n' Fudge</td><td>Champurrado Syrup</td></tr>
+  </table></div>
+  <ul>
+    <li>Ngày nào cũng 7 khách, nên áp lực thời gian gần như không đổi.</li>
+    <li>Building là trạm thấp nhất ở ngày 30 và 31, bằng Baking ở ngày 29. Ngày 32 thấp nhất là Waiting, vì đơn của Peggy.</li>
+    <li><b>Cái khó thêm là thao tác:</b> Kệ topping dài ra phải cuộn tìm, hai nguyên liệu màu trắng dễ nhầm, món đặc biệt chỉ có hình trên phiếu.</li>
+    <li>Lỗi lớn nhất đều do thao tác. Austin chỉ đạt Building 79% vì rơi topping thừa (ảnh ở <a href="#de-xuat">phần Đề xuất</a>). Peggy phải chờ lâu (Waiting 57%) vì tôi làm cháy bánh, trang trí sai, phải làm lại.</li>
+  </ul>
+
+  <h2 id="gia-thuyet">Kiểm 5 giả thuyết đặt ra trước khi chơi</h2>
+  <div class="table-wrap"><table>
+    <tr><th style="width:36%">Giả thuyết</th><th style="width:18%">Kết quả</th><th>Bằng chứng</th></tr>
+    <tr><td>H01: Quy trình giống nhau, nhưng khách và món thay đổi</td><td>Đúng</td><td>Mỗi ngày 1 khách mới, 1 topping mới</td></tr>
+    <tr><td>H02: Cảm giác làm chủ kỹ năng</td><td>Đúng, lý do chính</td><td>Xen kẽ nhiều đơn; Building 100% từ 0 lên 10/28 khách</td></tr>
+    <tr><td>H03: Phản hồi tức thời khiến người chơi muốn làm tốt hơn</td><td>Đúng</td><td>Chấm 4 trạm ngay; thiếu 1 điểm mất 2% tip</td></tr>
+    <tr><td>H04: Phần thưởng có ý nghĩa vì dùng để nâng cấp</td><td>Đúng đầu game, yếu giữa game</td><td>Dư $1,247.71, không mua gì trong 4 ngày</td></tr>
+    <tr><td>H05: Nội dung mới buộc người chơi học thêm</td><td>Đúng một phần</td><td>Có nội dung mới, nhưng khó thêm ở thao tác hơn là thử thách</td></tr>
+  </table></div>
+  <div class="key"><b>Trả lời câu hỏi:</b> Vòng lặp không nhàm nhờ ba thứ chồng lên nhau. Một là quyền tự xếp việc giữa nhiều đơn. Hai là phản hồi chính xác, sai bao nhiêu thấy ngay bằng tip. Ba là một chút mới lạ mỗi ngày. Tiền và shop giữ chân ở đầu game, khi người chơi còn công cụ hỗ trợ để mua. Mua đủ rồi thì tiền chỉ dồn lại.</div>
+
+  <h2 id="de-xuat">Đề xuất "Chạm để mở hộp topping"</h2>
+  <h3>Vấn đề</h3>
+  <p>Ở trạm topping, đĩa bánh trượt qua hộp nào thì hộp đó tự mở. Trượt quá tay là topping rơi xuống dù người chơi không chọn, và dính cố định trên bánh. Người chơi chỉ còn hai lựa chọn đều tệ: Làm lại từ đầu (khách khác phải chờ), hoặc giao luôn (mất điểm).</p>
+  <div class="two">
+    <figure><img src="img/10d1_kho_chiu_du_topping_luc_lam.jpg" alt="Topping caramel rơi thừa">
+      <ul class="caption-list"><li>(1) Khối caramel rơi thừa trên đĩa.</li><li>(2) Phiếu order không có món này.</li></ul>
+    </figure>
+    <figure><img src="img/10d2_kho_chiu_du_topping_bi_tru_diem.jpg" alt="Đơn 85 điểm"><figcaption>Giao luôn: Building 79%, 85 điểm, tip $6.13 thay vì $8.75 (mất 30%).</figcaption></figure>
+  </div>
+  <h3>Đề xuất</h3>
+  <p>Thêm tùy chọn "Chạm để mở hộp topping" trong phần cài đặt. Khi bật, hộp chỉ mở khi người chơi chạm vào, không tự mở khi đĩa trượt qua. Phương án phụ, khó làm hơn: Cho nhấc topping vừa rơi ra trong vài giây đầu.</p>
+  <h3>Rủi ro</h3>
+  <ul>
+    <li>Thêm một lần chạm cho mỗi topping, người chơi quen tay có thể chậm đi.</li>
+    <li>Giảm một phần thử thách khéo tay mà người chơi giỏi thích. Vì vậy để mặc định tắt, và chỉ gợi ý bật khi game thấy người chơi bị dư topping nhiều lần.</li>
+  </ul>
+  <h3>Cách đo</h3>
+  <p><b>Thử A/B trên người chơi mới:</b> Một nhóm có tùy chọn, một nhóm không.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Chỉ số</th><th>Muốn thấy</th></tr>
+    <tr><td>Tỷ lệ đơn có topping thừa</td><td>Giảm</td></tr>
+    <tr><td>Điểm Building trung bình</td><td>Tăng</td></tr>
+    <tr><td>Số lần làm lại đơn ở trạm topping</td><td>Giảm</td></tr>
+    <tr><td>Thời gian trung bình ở trạm topping</td><td>Không tăng quá ngưỡng chốt trước khi thử</td></tr>
+    <tr><td>Tỷ lệ thoát game ngay sau một đơn điểm thấp</td><td>Giảm</td></tr>
+    <tr><td>Retention ngày 1 và ngày 7</td><td>Không giảm</td></tr>
+  </table></div>
+  <p>Nếu thời gian tăng quá ngưỡng mà retention không cải thiện, giữ tùy chọn nhưng bỏ gợi ý bật.</p>
+  <p class="note">Giới hạn: Chỉ 4 ngày, một người chơi, một bản lưu ở giữa game. Những gì về lúc mới chơi (chưa đạt Building 100% lần nào, mua công cụ hỗ trợ trước rank 16) là tôi nhớ lại, không có bản ghi. Điểm từng trạm chỉ là của một người đã chơi quen, và lỗi ở trạm này có thể kéo điểm Waiting xuống, nên không dùng để kết luận trạm nào khó với mọi người. Không có số liệu retention hay doanh thu thật của Flipline Studios, các chỉ số trên là đề xuất cách đo.</p>
+
+  <div class="ai"><b>Phần tôi và AI làm:</b>
+    <ul>
+      <li>Tôi chơi, ghi lại màn hình, tự viết cảm nhận khi chơi (vì sao không nhàm, lúc nào vui nhất, chỗ nào khó chịu, khác gì so với lúc mới chơi, tip dùng vào đâu, muốn sửa gì) và đưa ra đề xuất cải tiến.</li>
+      <li><b>Phần thủ công tôi giao cho AI:</b> Claude xem bản ghi, ghi điểm và tip từng khách thành bảng thống kê, cắt ảnh. Tôi kiểm tra lại số liệu và ảnh đó.</li>
+      <li>Từ điểm và tip của 28 khách đã ghi, Claude so các đơn với nhau và tìm ra công thức tip, cùng mốc 1.800 điểm mỗi rank từ tổng điểm từng ngày. Tôi kiểm lại từng đơn trong bảng tính Excel.</li>
+      <li>5 giả thuyết tôi soạn cùng ChatGPT trước khi chơi. Claude soạn bản nháp bài viết từ ghi chép của tôi.</li>
+    </ul>
+  </div>
+
+  <div class="next"><a href="index.html">← Trang chính</a><a href="khach-san.html">Khách sạn không có tầng 13 →</a></div>
+</main>
+
+<footer>
+  <div class="wrap">Ảnh trong bài lấy từ game Papa's Scooperia To Go! của Flipline Studios, chỉ dùng để phân tích.</div>
+</footer>
+</body>
+</html>

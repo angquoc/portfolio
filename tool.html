@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool tự làm | Nguyễn Thị Ánh Ngọc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Nguyễn Thị Ánh Ngọc</a>
+    <nav>
+      <a href="index.html#du-an">Dự án</a>
+      <a href="https://github.com/angquoc">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="index.html">← Về trang chính</a>
+  <div class="page-head">
+    <h1>Ba tool tự làm vì cần dùng</h1>
+    <div class="toc">
+      <ol>
+        <li><a href="#planner">Bơ &amp; Mun Planner: Checklist có nuôi pet</a></li>
+        <li><a href="#gallery">Prompt Gallery: Thư viện prompt và ảnh</a></li>
+        <li><a href="#srt">SRT Translator: Dịch phụ đề bằng Gemini</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 id="planner">Bơ &amp; Mun Planner</h2>
+  <div class="tags"><span class="tag">Web app (PWA)</span><span class="tag">JavaScript, Firebase</span><span class="tag">11/2026</span></div>
+  <p>Làm xong việc thì pet được thêm XP và bánh. Bánh dùng để cho pet ăn, tăng độ thân thiết. Lên cấp thì mở đồ trang trí phòng. Có chuỗi ngày, và chức năng tự xếp lại lịch theo sức chứa từng ngày và deadline.</p>
+  <h3>Các con số tôi chốt</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Luật</th><th>Con số</th><th>Mục đích</th></tr>
+    <tr><td>XP mỗi việc</td><td>10 + số phút ÷ 6, tính tối đa 180 phút</td><td>Việc dài được nhiều hơn, nhưng không thể khai thời gian thật dài để lấy điểm</td></tr>
+    <tr><td>Bánh</td><td>+1 mỗi việc, +3 khi xong hết việc trong ngày; cho ăn tốn 1</td><td>Thưởng thêm cho ngày làm trọn kế hoạch</td></tr>
+    <tr><td>Lên cấp</td><td>Cấp n cần 80 + 40 × n XP; mở đồ trang trí ở cấp 2, 3, 5, 7, 9, 12</td><td>Cấp sau khó hơn cấp trước một chút</td></tr>
+    <tr><td>Bỏ tick</td><td>Trừ lại XP và bánh đã nhận</td><td>Không thể tick bừa để lấy điểm</td></tr>
+  </table></div>
+  <figure><img src="img/planner.jpg" alt="Màn hình chính Bơ và Mun Planner"><figcaption>Màn hình chính (dữ liệu mẫu): Cấp 2, 140/160 XP, 5 bánh, chuỗi 4 ngày, đã xong 2/4 việc.</figcaption></figure>
+  <p class="note"><b>Phạm vi:</b> Tôi làm cho riêng mình nên chỉ một tài khoản Google đăng nhập được (khóa trong luật Firestore).</p>
+  <div class="ai"><b>Phần tôi và AI làm:</b> Tôi đưa ý tưởng, bàn với AI rồi chốt các con số. Animation do ChatGPT tạo, Claude cắt ghép và đưa vào app. Claude viết code; tôi duyệt kế hoạch và dùng thử.</div>
+
+  <h2 id="gallery">Prompt Gallery</h2>
+  <div class="tags"><span class="tag">Web app cá nhân, chạy trên máy</span><span class="tag">Next.js, TypeScript, SQLite, Gemini API</span><span class="tag">09/2026 đến 12/2026</span></div>
+  <h3>Vì sao làm</h3>
+  <p>Tôi rất thích tạo ảnh bằng AI. Tôi đã tạo gần một nghìn ảnh, và có rất nhiều prompt, của tôi lẫn của bạn bè. Nhiều tới mức tạo không hết, và việc quản lý gặp mấy vấn đề:</p>
+  <ul>
+    <li>Prompt lưu linh tinh ở Messenger, Zalo, TikTok. Prompt lại dài, nên qua các nền tảng đó hay bị cắt xén.</li>
+    <li>Bạn bè người để prompt trên Google Drive, người không.</li>
+    <li>Nhiều prompt gắn cứng OC (nhân vật riêng) của người khác, hoặc thiếu chỗ này chỗ kia. Đọc thì mệt. Đưa AI tạo thì dễ ra ảnh sai, phải nhờ AI sửa prompt rồi tạo lại, tốn thời gian và lượt tạo ảnh.</li>
+    <li>Có ảnh cũ nhưng không còn prompt, muốn tạo lại cũng không được.</li>
+  </ul>
+  <p>Vì vậy tôi muốn gom hết về một chỗ, vừa lưu trữ vừa phân tích, để sau này muốn tạo lại prompt nào cũng có.</p>
+
+  <h3>Từ vấn đề tới quyết định</h3>
+  <div class="table-wrap"><table>
+    <tr><th style="width:40%">Vấn đề</th><th>Quyết định</th></tr>
+    <tr><td>Prompt nằm rải rác, hay bị cắt xén</td><td>Gom về một chỗ. Nhập bằng cách dán cả khối hoặc dán link Google Docs. Gemini chỉ chỉ ra dòng đầu, dòng cuối của từng prompt, app tự cắt từ khối gốc, nên chữ trong prompt giữ nguyên văn, AI không viết lại.</td></tr>
+    <tr><td>Bạn bè người dùng Drive, người không</td><td>Theo dõi folder Drive của bạn bè, báo khi có ảnh hay Docs mới. Ai không dùng Drive thì dán prompt vào.</td></tr>
+    <tr><td>Prompt gắn cứng OC của người khác, đọc mệt, tạo ra ảnh sai phải làm lại</td><td>Gemini đọc và xếp loại từng prompt, tìm chỗ khóa ngoại hình, trang phục, tên OC. App tạo sẵn bản gỡ khóa để dùng ngay.</td></tr>
+    <tr><td>Nhiều quá, tạo không hết</td><td>Prompt có ảnh thì tự thành "Đã làm". Lọc được chưa làm, đã làm, có khóa, loại, chủ prompt.</td></tr>
+    <tr><td>Ảnh cũ không còn prompt</td><td>Mỗi ảnh gắn với prompt tạo ra nó.</td></tr>
+    <tr><td>Phạm vi</td><td>Chỉ làm bản một người dùng, chạy trên máy: App để tôi dùng riêng, không cho người khác vào. Làm vậy cũng xong phần cốt lõi trước.</td></tr>
+  </table></div>
+
+  <h3>Màn hình</h3>
+  <figure><img src="img/pg_dan_prompt.jpg" alt="Màn dán prompt từ Google Docs"><figcaption>Đọc một Google Docs 12 tab: Mỗi tab thành một prompt, tên tab là tên prompt.</figcaption></figure>
+  <figure class="solo" style="max-width:720px"><img src="img/pg_prompt.jpg" alt="Danh sách prompt"><figcaption>Danh sách prompt: Nhãn loại và loại khóa, prompt đã làm hiện ảnh tạo từ nó.</figcaption></figure>
+  <figure><img src="img/pg_anh.jpg" alt="Thư viện ảnh"><figcaption>Thư viện ảnh: 1006 ảnh trong folder trên máy, lọc ảnh chưa gắn prompt và ảnh bị mất.</figcaption></figure>
+
+  <h3>Cơ chế khác</h3>
+  <ul>
+    <li><b>Thư viện ảnh:</b> Quét cả folder ảnh trên máy, gắn ảnh vào prompt, đổi tên, di chuyển, tạo folder ngay trong app.</li>
+    <li><b>Chặn trùng:</b> Prompt trùng nguyên văn prompt đã lưu thì được đánh dấu và mặc định không lưu.</li>
+    <li><b>Hai mức Gemini:</b> Bản Lite tách nhanh nhưng hay gộp nhầm, bản Flash kỹ hơn nhưng bản miễn phí chỉ khoảng 20 lượt mỗi ngày. App hiện số lượt còn lại để chọn.</li>
+    <li><b>An toàn với ảnh:</b> Không bao giờ ghi đè file, xóa thì bỏ vào Thùng rác Windows.</li>
+    <li><b>Sao lưu:</b> Tự chạy khoảng 1 phút sau lần sửa cuối, giữ 5 bản mới nhất và mỗi ngày một bản trong 7 ngày.</li>
+  </ul>
+
+  <p class="note"><b>Giới hạn:</b> Tôi dùng key Gemini miễn phí nên số lượt gọi phân tích có hạn.</p>
+  <div class="ai"><b>Phần tôi và AI làm:</b> Tôi đưa ý tưởng, tính năng mong muốn và các quyết định. Claude viết code; tôi kiểm tra từng tính năng.</div>
+
+  <h2 id="srt">SRT Translator</h2>
+  <div class="tags"><span class="tag">App desktop</span><span class="tag">Python, Tkinter, Gemini API</span><span class="tag">06/2025</span></div>
+  <p>Năm 2025 tôi làm một kênh YouTube dịch video Trung Quốc, mỗi video cần dịch file phụ đề SRT sang tiếng Việt. Ba video đầu tôi dịch bằng cách chép từng đoạn vào Gemini rồi tự ghép lại:</p>
+  <ul>
+    <li>Gửi cả file dài thì Gemini không dịch hết.</li>
+    <li>Gửi đoạn quá dài thì Gemini hay tự thêm thắt, tôi không kiểm soát được, sửa lại còn tốn công hơn.</li>
+    <li>Vì vậy tôi phải canh từng đoạn vừa đủ để chép, rất bất tiện.</li>
+  </ul>
+  <p>Tôi làm tool này để tự động hóa đúng việc đó:</p>
+  <ul>
+    <li>Tự chia phụ đề thành từng nhóm (mặc định 50 dòng), gửi lần lượt, có thời gian chờ giữa các lần.</li>
+    <li>Giữ nguyên số thứ tự và mốc thời gian, xuất ra file SRT mới.</li>
+    <li>Có ô thêm yêu cầu dịch riêng cho từng video.</li>
+    <li>Bản dịch cuối cùng vẫn do tôi đọc và chỉnh.</li>
+  </ul>
+  <p><b>Kết quả:</b> 4 video tiếp theo trên <a href="https://www.youtube.com/@mongngocreview/videos">kênh YouTube</a> (08/06 đến 18/06/2025) làm bằng tool.</p>
+  <figure class="solo" style="max-width:520px"><img src="img/srt.jpg" alt="Giao diện SRT Translator"><figcaption>Giao diện: API key, file gốc, nơi lưu, số dòng mỗi lần, thời gian chờ, yêu cầu dịch riêng, thanh tiến trình.</figcaption></figure>
+  <p class="note"><b>Giới hạn:</b> Tool gọi model <code>gemini-2.0-flash</code> qua thư viện <code>google-generativeai</code>. Google đã tắt model này từ 01/06/2026 và thư viện cũng đã ngừng hỗ trợ, nên tool hiện không chạy được. Muốn dùng lại phải chuyển sang thư viện <code>google-genai</code> và một model mới.</p>
+  <div class="ai"><b>Phần tôi và AI làm:</b> Tôi đưa ý tưởng, các phần giao diện và viết prompt dịch. Gemini viết code; tôi ghép file, chạy thử, sửa lỗi và đóng gói bằng PyInstaller.</div>
+
+  <div class="next"><a href="2048.html">← Game 2048</a><a href="index.html">Trang chính →</a></div>
+</main>
+
+<footer><div class="wrap">Nguyễn Thị Ánh Ngọc. GitHub: <a href="https://github.com/angquoc">github.com/angquoc</a></div></footer>
+</body>
+</html>
