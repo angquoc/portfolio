@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiết kế level | Nguyễn Thị Ánh Ngọc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Nguyễn Thị Ánh Ngọc</a>
+    <nav>
+      <a href="index.html#du-an">Dự án</a>
+      <a href="https://github.com/angquoc">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="index.html">← Về trang chính</a>
+  <div class="page-head">
+    <h1>Thiết kế level</h1>
+    <div class="tags"><span class="tag">Bài tập môn Phát triển game</span><span class="tag">Nhóm 2 người, có AI hỗ trợ</span><span class="tag">10/2026 đến 11/2026</span></div>
+    <p>Hai bài tập level design, làm chung với bạn cùng nhóm.</p>
+    <ul>
+      <li>Bài 1: Hai màn cho một game trong lớp học, một màn dễ và một màn khó. Người chơi nhặt đủ trang giấy rồi mang lên bàn giáo viên nộp bài trước khi hết giờ, vừa đi vừa tránh phù thủy.</li>
+      <li>Bài 2: Hai màn tầng 13 cho game <a href="khach-san.html">Khách sạn không có tầng 13</a>, kèm bài phân tích cấu trúc linear, bottleneck, branching của game.</li>
+    </ul>
+  </div>
+
+  <h2>Màn lớp học: Từ dễ lên khó</h2>
+  <p>Hai màn dùng chung luật chơi. Độ khó tăng bằng cách chỉnh từng thông số dưới đây:</p>
+  <div class="table-wrap"><table class="row-head">
+    <tr><th style="width:22%"></th><th>Màn 1: Lớp học ban ngày (dễ)</th><th>Màn 2: Giờ kiểm tra (khó)</th></tr>
+    <tr><td>Mục tiêu</td><td>5 trang trong 2 phút</td><td>8 trang trong 3 phút</td></tr>
+    <tr><td>Thời gian cho mỗi trang</td><td>120 giây ÷ 5 = 24 giây</td><td>180 giây ÷ 8 = 22,5 giây</td></tr>
+    <tr><td>Bố cục</td><td>Bàn xếp hàng thẳng, lối đi rộng, dễ hiểu</td><td>Bàn dồn thành mê cung, có ngõ cụt</td></tr>
+    <tr><td>Phù thủy</td><td>1 con, đi vòng cố định giữa lớp</td><td>3 kiểu: A đi vòng cố định; B đứng gác, tầm nhìn xoay qua lại; C đi lại, thấy người chơi thì đuổi</td></tr>
+    <tr><td>Bị bắt</td><td>Ngồi ghế phạt 10 giây, đồng hồ vẫn chạy</td><td>Ghế phạt ở góc xa: Mất 15 giây và phải đi lại xa</td></tr>
+    <tr><td>Power-up</td><td>2 loại: Speed (chạy nhanh gấp đôi trong 5 giây), Invisible (phù thủy không thấy trong 5 giây)</td><td>5 loại: Speed, Freeze (đóng băng mọi phù thủy 4 giây), Shield (chặn 1 lần bị bắt), Map (hiện vị trí các trang còn lại), +Time (cộng 20 giây)</td></tr>
+  </table></div>
+  <ul>
+    <li>Màn 1 dùng để dạy luật. Phù thủy đi vòng cố định nên người chơi học cách canh thời gian để né. Bị bắt 3 lần là mất 30 giây, tức 1/4 thời gian của màn.</li>
+    <li>Màn 2 tăng áp lực bằng nhiều thứ cùng lúc: Nhiều trang hơn, ít thời gian cho mỗi trang hơn, đường đi rối hơn, và mỗi phù thủy bắt người theo một cách khác nhau.</li>
+    <li>Power-up +Time đặt trong tầm nhìn của phù thủy B: Muốn có thêm 20 giây thì phải liều bị bắt.</li>
+  </ul>
+  <figure><img src="img/lv_lop_hoc_de.jpg" alt="Bản đồ màn 1, Lớp học ban ngày"><figcaption>Màn 1: Lớp học ban ngày (dễ).</figcaption></figure>
+  <figure><img src="img/lv_lop_hoc_kho.jpg" alt="Bản đồ màn 2, Giờ kiểm tra"><figcaption>Màn 2: Giờ kiểm tra (khó).</figcaption></figure>
+
+  <h2>Hai màn tầng 13 cho game Khách sạn</h2>
+  <p>Hai màn dùng chung hai luật của tầng 13:</p>
+  <ul>
+    <li>Mỗi lần lên tầng 13 có 60 phút trong game.</li>
+    <li>Thanh Tỉnh táo (100 điểm) giảm khi gặp nguy hiểm. Về 0 thì bị cuốn về sảnh, mất 60 phút. Đứng cạnh đèn ấm thì hồi Tỉnh táo.</li>
+  </ul>
+  <div class="table-wrap"><table class="row-head">
+    <tr><th style="width:22%"></th><th>Tầng 13-B: Phòng bỏ hoang (ca 3)</th><th>Tầng 13-C: Khách sạn năm 2004 (ca 4)</th></tr>
+    <tr><td>Mục tiêu</td><td>Thắp 5 nến theo đúng giai điệu nhạc hộp (3, 1, 4, 2, 5) để mở tủ khóa, lấy đồ rồi quay về thang máy</td><td>Chỉnh 3 đồng hồ (sảnh, bếp, hành lang tầng 13) về 00:13 để mở cửa thoát hiểm</td></tr>
+    <tr><td>Thời gian</td><td>Đi qua một khu tốn 2 phút, thắp một nến tốn 2 phút</td><td>Lửa lan theo giờ: Bếp cháy từ 00:43, hành lang tầng 13 từ 01:03. Thực tế phải xong bếp trong 30 phút đầu. Đổi tầng tốn 2 phút</td></tr>
+    <tr><td>Kẻ địch</td><td>Bóng Cháy đi vòng quanh phòng. Nghe tiếng gõ thì trốn vào tủ, nhưng tủ có dấu cháy là bẫy</td><td>Bốn cái Bóng (đầu bếp, lễ tân, khách, bà Hạnh năm 2004) đi theo lịch cố định, không đuổi theo người chơi</td></tr>
+    <tr><td>Sai hoặc bị bắt</td><td>Thắp sai thứ tự: Nến tắt hết, mất 10 Tỉnh táo. Bị bắt: Bị giữ 10 phút, mất 15 Tỉnh táo</td><td>Chạm Bóng: Mất 15 phút, mất 20 Tỉnh táo, hiện lại ở góc sảnh xa lối ra</td></tr>
+    <tr><td>Hỗ trợ</td><td>Máy hát cho nghe lại giai điệu 1 lần; đèn ấm</td><td>Chìa thang phục vụ mở lối tắt từ bếp lên tầng 13 (1 phút); bình chữa cháy dập 1 vùng lửa trong 10 phút; đèn ấm</td></tr>
+  </table></div>
+  <figure><img src="img/lv_tang13_phong_bo_hoang.jpg" alt="Bản đồ tầng 13-B, Phòng bỏ hoang"><figcaption>Tầng 13-B: Phòng bỏ hoang (ca 3).</figcaption></figure>
+  <figure><img src="img/lv_tang13_khach_san_2004.jpg" alt="Bản đồ tầng 13-C, Khách sạn năm 2004"><figcaption>Tầng 13-C: Khách sạn năm 2004 (ca 4).</figcaption></figure>
+
+  <h2>Cấu trúc linear, bottleneck, branching của Khách sạn</h2>
+  <ul>
+    <li><b>Linear:</b> Ca 1 (hướng dẫn) và các câu đố phải làm đúng thứ tự. Dùng để dạy luật chơi và giữ nhịp kinh dị, nên chỉ dùng cho đoạn ngắn.</li>
+    <li><b>Bottleneck:</b> Cuối mỗi ca (06:00) và các điểm như chìa tầng hầm, thang máy lên tầng 13. Mỗi điểm có ít nhất 2 cách đi tới, để người chơi không bị kẹt. Ví dụ chìa tầng hầm: Đi cùng Tuấn để được đưa chìa, hoặc tự giải câu đố đẩy thùng trong kho lạnh.</li>
+    <li><b>Branching:</b> Chỉ tách ở cuối game thành 5 kết thúc. Ở giữa game, game ghi nhớ lựa chọn và độ tin tưởng của từng nhân vật rồi mới dùng ở phần kết, nên không phải làm nhiều bản nội dung.</li>
+    <li><b>Chỗ còn thiếu:</b> Giữa game chưa có ca nào mà hai người chơi trải qua nội dung khác hẳn nhau. Bài đề xuất thêm một "ca ngày" riêng nếu người chơi nhận tiền của bà Hạnh, nhưng phải làm thêm khoảng 3 đến 4 màn cảnh.</li>
+  </ul>
+
+  <div class="ai"><b>Phần tôi và AI làm:</b> Hai bài làm chung với bạn cùng nhóm, có AI hỗ trợ.</div>
+
+  <div class="next"><a href="khach-san.html">← Khách sạn không có tầng 13</a><a href="2048.html">Game 2048 →</a></div>
+</main>
+
+<footer><div class="wrap">Nguyễn Thị Ánh Ngọc. GitHub: <a href="https://github.com/angquoc">github.com/angquoc</a></div></footer>
+</body>
+</html>
