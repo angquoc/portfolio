@@ -33,21 +33,41 @@
 
   <h2 id="planner">Bơ &amp; Mun Planner</h2>
   <div class="tags"><span class="tag">Web app (PWA)</span><span class="tag">JavaScript, Firebase</span><span class="tag">11/2026</span></div>
-  <p>Làm xong việc thì pet được thêm XP và bánh. Bánh dùng để cho pet ăn, tăng độ thân thiết. Lên cấp thì mở đồ trang trí phòng. Có chuỗi ngày, và chức năng tự xếp lại lịch theo sức chứa từng ngày và deadline.</p>
-  <h3>Các con số tôi chốt</h3>
+  <p>Checklist có nuôi pet: Làm xong việc thì pet được XP và bánh, lên cấp thì mở đồ trang trí phòng.</p>
+
+  <h3>Vì sao làm</h3>
+  <p>Tôi có rất nhiều việc ứ đọng. Tôi từng dùng checklist và ghi chú nhưng vẫn không có động lực làm. Thấy pet do ChatGPT tạo rất dễ thương, tôi nghĩ nếu tự làm một checklist hợp với mình, gắn với việc nuôi pet mình thích, thì liệu mình có cố gắng hơn không. Tôi cũng muốn có chỗ để tổng kết lại việc đã làm.</p>
+
+  <h3>Quyết định của tôi</h3>
   <div class="table-wrap"><table>
-    <tr><th>Luật</th><th>Con số</th><th>Mục đích</th></tr>
-    <tr><td>XP mỗi việc</td><td>10 + số phút ÷ 6, tính tối đa 180 phút</td><td>Việc dài được nhiều hơn, nhưng không thể khai thời gian thật dài để lấy điểm</td></tr>
-    <tr><td>Bánh</td><td>+1 mỗi việc, +3 khi xong hết việc trong ngày; cho ăn tốn 1</td><td>Thưởng thêm cho ngày làm trọn kế hoạch</td></tr>
-    <tr><td>Lên cấp</td><td>Cấp n cần 80 + 40 × n XP; mở đồ trang trí ở cấp 2, 3, 5, 7, 9, 12</td><td>Cấp sau khó hơn cấp trước một chút</td></tr>
-    <tr><td>Bỏ tick</td><td>Trừ lại XP và bánh đã nhận</td><td>Không thể tick bừa để lấy điểm</td></tr>
+    <tr><th style="width:40%">Vấn đề</th><th>Quyết định</th></tr>
+    <tr><td>Việc dài và việc ngắn không nên được thưởng như nhau</td><td>XP mỗi việc = 10 + số phút ÷ 6.</td></tr>
+    <tr><td>Khai thời gian thật dài để lấy điểm</td><td>Chỉ tính tối đa 180 phút mỗi việc.</td></tr>
+    <tr><td>Tick bừa để lấy điểm</td><td>Bỏ tick thì trừ lại XP và bánh đã nhận.</td></tr>
+    <tr><td>Muốn thưởng thêm cho ngày làm trọn kế hoạch</td><td>+1 bánh mỗi việc, +3 bánh khi xong hết việc trong ngày. Cho pet ăn tốn 1 bánh.</td></tr>
+    <tr><td>Lên cấp không quá nhanh về sau</td><td>Cấp n cần 80 + 40 × n XP. Mở đồ trang trí ở cấp 2, 3, 5, 7, 9, 12.</td></tr>
+    <tr><td>Phạm vi</td><td>Chỉ một tài khoản Google đăng nhập được (khóa trong luật Firestore): App làm cho riêng tôi.</td></tr>
   </table></div>
+
+  <h3>Cơ chế khác</h3>
+  <ul>
+    <li><b>Độ thân thiết:</b> Cho pet ăn thì tăng độ thân thiết.</li>
+    <li><b>Chuỗi ngày:</b> Đếm số ngày liên tiếp có làm xong việc.</li>
+    <li><b>Cân lịch:</b> Tự dời việc theo sức chứa từng ngày và deadline. Việc đã ghim thì không bị dời.</li>
+    <li><b>Đồng bộ:</b> Dữ liệu lưu trên Firebase, mở trên máy nào cũng thấy.</li>
+  </ul>
+
+  <h3>Màn hình</h3>
   <figure><img src="img/planner.jpg" alt="Màn hình chính Bơ và Mun Planner"><figcaption>Màn hình chính (dữ liệu mẫu): Cấp 2, 140/160 XP, 5 bánh, chuỗi 4 ngày, đã xong 2/4 việc.</figcaption></figure>
-  <p class="note"><b>Phạm vi:</b> Tôi làm cho riêng mình nên chỉ một tài khoản Google đăng nhập được (khóa trong luật Firestore).</p>
+
+  <p><b>Kết quả:</b> Tôi dùng từ khi làm xong (04/11/2026) tới giờ. Tôi thấy có động lực làm việc hơn, kiểm soát được việc của mình và đỡ stress hơn hẳn.</p>
+  <p class="note"><b>Giới hạn:</b> Kết quả trên là cảm nhận của tôi, chưa đo bằng số (ví dụ số việc xong mỗi tuần trước và sau khi dùng).</p>
   <div class="ai"><b>Phần tôi và AI làm:</b> Tôi đưa ý tưởng, bàn với AI rồi chốt các con số. Animation do ChatGPT tạo, Claude cắt ghép và đưa vào app. Claude viết code; tôi duyệt kế hoạch và dùng thử.</div>
 
   <h2 id="gallery">Prompt Gallery</h2>
   <div class="tags"><span class="tag">Web app cá nhân, chạy trên máy</span><span class="tag">Next.js, TypeScript, SQLite, Gemini API</span><span class="tag">09/2026 đến 12/2026</span></div>
+  <p>Thư viện gom prompt tạo ảnh AI của tôi và bạn bè về một chỗ, mỗi ảnh gắn với prompt tạo ra nó.</p>
+
   <h3>Vì sao làm</h3>
   <p>Tôi rất thích tạo ảnh bằng AI. Tôi đã tạo gần một nghìn ảnh, và có rất nhiều prompt, của tôi lẫn của bạn bè. Nhiều tới mức tạo không hết, và việc quản lý gặp mấy vấn đề:</p>
   <ul>
@@ -58,7 +78,7 @@
   </ul>
   <p>Vì vậy tôi muốn gom hết về một chỗ, vừa lưu trữ vừa phân tích, để sau này muốn tạo lại prompt nào cũng có.</p>
 
-  <h3>Từ vấn đề tới quyết định</h3>
+  <h3>Quyết định của tôi</h3>
   <div class="table-wrap"><table>
     <tr><th style="width:40%">Vấn đề</th><th>Quyết định</th></tr>
     <tr><td>Prompt nằm rải rác, hay bị cắt xén</td><td>Gom về một chỗ. Nhập bằng cách dán cả khối hoặc dán link Google Docs. Gemini chỉ chỉ ra dòng đầu, dòng cuối của từng prompt, app tự cắt từ khối gốc, nên chữ trong prompt giữ nguyên văn, AI không viết lại.</td></tr>
@@ -69,11 +89,6 @@
     <tr><td>Phạm vi</td><td>Chỉ làm bản một người dùng, chạy trên máy: App để tôi dùng riêng, không cho người khác vào. Làm vậy cũng xong phần cốt lõi trước.</td></tr>
   </table></div>
 
-  <h3>Màn hình</h3>
-  <figure><img src="img/pg_dan_prompt.jpg" alt="Màn dán prompt từ Google Docs"><figcaption>Đọc một Google Docs 12 tab: Mỗi tab thành một prompt, tên tab là tên prompt.</figcaption></figure>
-  <figure class="solo" style="max-width:720px"><img src="img/pg_prompt.jpg" alt="Danh sách prompt"><figcaption>Danh sách prompt: Nhãn loại và loại khóa, prompt đã làm hiện ảnh tạo từ nó.</figcaption></figure>
-  <figure><img src="img/pg_anh.jpg" alt="Thư viện ảnh"><figcaption>Thư viện ảnh: 1006 ảnh trong folder trên máy, lọc ảnh chưa gắn prompt và ảnh bị mất.</figcaption></figure>
-
   <h3>Cơ chế khác</h3>
   <ul>
     <li><b>Thư viện ảnh:</b> Quét cả folder ảnh trên máy, gắn ảnh vào prompt, đổi tên, di chuyển, tạo folder ngay trong app.</li>
@@ -83,26 +98,41 @@
     <li><b>Sao lưu:</b> Tự chạy khoảng 1 phút sau lần sửa cuối, giữ 5 bản mới nhất và mỗi ngày một bản trong 7 ngày.</li>
   </ul>
 
+  <h3>Màn hình</h3>
+  <figure><img src="img/pg_dan_prompt.jpg" alt="Màn dán prompt từ Google Docs"><figcaption>Đọc một Google Docs 12 tab: Mỗi tab thành một prompt, tên tab là tên prompt.</figcaption></figure>
+  <figure class="solo" style="max-width:720px"><img src="img/pg_prompt.jpg" alt="Danh sách prompt"><figcaption>Danh sách prompt: Nhãn loại và loại khóa, prompt đã làm hiện ảnh tạo từ nó.</figcaption></figure>
+  <figure><img src="img/pg_anh.jpg" alt="Thư viện ảnh"><figcaption>Thư viện ảnh: 1006 ảnh trong folder trên máy, lọc ảnh chưa gắn prompt và ảnh bị mất.</figcaption></figure>
+
+  <p><b>Kết quả:</b> Hiện app quản lý 1.006 ảnh trong folder trên máy, mỗi ảnh tìm lại được prompt tạo ra nó.</p>
   <p class="note"><b>Giới hạn:</b> Tôi dùng key Gemini miễn phí nên số lượt gọi phân tích có hạn.</p>
   <div class="ai"><b>Phần tôi và AI làm:</b> Tôi đưa ý tưởng, tính năng mong muốn và các quyết định. Claude viết code; tôi kiểm tra từng tính năng.</div>
 
   <h2 id="srt">SRT Translator</h2>
   <div class="tags"><span class="tag">App desktop</span><span class="tag">Python, Tkinter, Gemini API</span><span class="tag">06/2025</span></div>
-  <p>Năm 2025 tôi làm một kênh YouTube dịch video Trung Quốc, mỗi video cần dịch file phụ đề SRT sang tiếng Việt. Ba video đầu tôi dịch bằng cách chép từng đoạn vào Gemini rồi tự ghép lại:</p>
+  <p>App dịch file phụ đề SRT sang tiếng Việt bằng Gemini, tự chia nhỏ phụ đề rồi ghép lại đúng mốc thời gian.</p>
+
+  <h3>Vì sao làm</h3>
+  <p>Năm 2025 tôi làm một kênh YouTube dịch video Trung Quốc, mỗi video cần dịch file phụ đề SRT sang tiếng Việt. Ba video đầu tôi dịch bằng cách chép từng đoạn vào Gemini rồi tự ghép lại, rất tốn thời gian.</p>
+
+  <h3>Quyết định của tôi</h3>
+  <div class="table-wrap"><table>
+    <tr><th style="width:40%">Vấn đề</th><th>Quyết định</th></tr>
+    <tr><td>Gửi cả file dài thì Gemini không dịch hết</td><td>Tự chia phụ đề thành từng nhóm (mặc định 50 dòng), gửi lần lượt, có thời gian chờ giữa các lần.</td></tr>
+    <tr><td>Gửi đoạn quá dài thì Gemini hay tự thêm thắt, sửa lại còn tốn công hơn</td><td>Giữ nhóm nhỏ, chỉnh được số dòng mỗi lần. Bản dịch cuối cùng vẫn do tôi đọc và chỉnh.</td></tr>
+    <tr><td>Tự ghép các đoạn lại rất bất tiện</td><td>Giữ nguyên số thứ tự và mốc thời gian, xuất thẳng ra file SRT mới.</td></tr>
+    <tr><td>Mỗi video có yêu cầu dịch khác nhau</td><td>Có ô thêm yêu cầu dịch riêng.</td></tr>
+  </table></div>
+
+  <h3>Cơ chế khác</h3>
   <ul>
-    <li>Gửi cả file dài thì Gemini không dịch hết.</li>
-    <li>Gửi đoạn quá dài thì Gemini hay tự thêm thắt, tôi không kiểm soát được, sửa lại còn tốn công hơn.</li>
-    <li>Vì vậy tôi phải canh từng đoạn vừa đủ để chép, rất bất tiện.</li>
+    <li><b>API key:</b> Thử key trước khi dịch, thử được thì tự lưu cho lần sau.</li>
+    <li><b>Tiến trình:</b> Thanh tiến trình, dừng dịch được giữa chừng.</li>
   </ul>
-  <p>Tôi làm tool này để tự động hóa đúng việc đó:</p>
-  <ul>
-    <li>Tự chia phụ đề thành từng nhóm (mặc định 50 dòng), gửi lần lượt, có thời gian chờ giữa các lần.</li>
-    <li>Giữ nguyên số thứ tự và mốc thời gian, xuất ra file SRT mới.</li>
-    <li>Có ô thêm yêu cầu dịch riêng cho từng video.</li>
-    <li>Bản dịch cuối cùng vẫn do tôi đọc và chỉnh.</li>
-  </ul>
-  <p><b>Kết quả:</b> 4 video tiếp theo trên <a href="https://www.youtube.com/@mongngocreview/videos">kênh YouTube</a> (08/06 đến 18/06/2025) làm bằng tool.</p>
+
+  <h3>Màn hình</h3>
   <figure class="solo" style="max-width:520px"><img src="img/srt.jpg" alt="Giao diện SRT Translator"><figcaption>Giao diện: API key, file gốc, nơi lưu, số dòng mỗi lần, thời gian chờ, yêu cầu dịch riêng, thanh tiến trình.</figcaption></figure>
+
+  <p><b>Kết quả:</b> 4 video tiếp theo trên <a href="https://www.youtube.com/@mongngocreview/videos">kênh YouTube</a> (08/06 đến 18/06/2025) làm bằng tool.</p>
   <p class="note"><b>Giới hạn:</b> Tool gọi model <code>gemini-2.0-flash</code> qua thư viện <code>google-generativeai</code>. Google đã tắt model này từ 01/06/2026 và thư viện cũng đã ngừng hỗ trợ, nên tool hiện không chạy được. Muốn dùng lại phải chuyển sang thư viện <code>google-genai</code> và một model mới.</p>
   <div class="ai"><b>Phần tôi và AI làm:</b> Tôi đưa ý tưởng, các phần giao diện và viết prompt dịch. Gemini viết code; tôi ghép file, chạy thử, sửa lỗi và đóng gói bằng PyInstaller.</div>
 
